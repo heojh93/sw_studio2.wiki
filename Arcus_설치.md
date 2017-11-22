@@ -1,7 +1,3 @@
-# Arcus
-NAVER에서 오픈소스로 발표한 [Arcus]를 [Docker]로 구성 할수 있도록 Dockerfile을 만들어 보았습니다.
-
-
 ### Step 1. Git clone
 
 ```
