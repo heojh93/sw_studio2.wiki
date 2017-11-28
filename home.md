@@ -10,4 +10,4 @@
 
 4. Ngrinder 테스트
     * Ngrinder Controller 설치 (Docker)
-    * `docker run -name ngrinder_controller -d -v ~/.ngrinder:/root/.ngrinder -p 8080:80 -p 16001:16001 -p 12000-12009:12000-12009 ngrinder/controller:3.3`
+    * `docker run --name=ngrinder_controller -d -v ~/.ngrinder:/root/.ngrinder -p 8080:80 -p 16001:16001 -p 12000-12009:12000-12009 ngrinder/controller:3.3`
