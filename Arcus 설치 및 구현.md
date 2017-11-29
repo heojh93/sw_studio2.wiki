@@ -1,3 +1,30 @@
+### Arcus 설치 및 구현 방법
+설치 및 구현 방법은 되도록이면 root권한 또는 superuser상태에서 실행하는 것이 좋습니다.
+이미 설치를 완료한 상태에서 호스트 상에서 컨테이너들이 stop된 경우,
+```
+docker start arcus-admin arcus-memcached-1 arcus-emecached-2 arcus-memcached-3 mysql nbase
+```
+을 실행한 뒤, (Step 10. Zookeeper 실행)[#step-10-zookeeper-실행]부터 진행하면 됩니다.
+
+(Step 1. Git clone)[#step-1-git-clone]
+(Step 2. Container Image)[#step-2-container-image]
+(Step 3. Container 실행)[#step-3-container-실행]
+(Step 4. Container IP 확인 및 SSH 접속)[#step-4-Container-ip-확인-및-ssh-접속]
+(Step 5. Zookeeper 설정)[#step-5-zookeeper-설정]
+(Step 6. SSH Public Key 배포)[#step-6-ssh-public-key-배포]
+(Step 7. Cache Cloud 설정)[#step-7-cache-cloud-설정]
+(Step 8. Arcus 배포)[#step-8-arcus-배포]
+(Step 9. Zoopkeeper 앙상블 설정)[#step-9-zookeeper-앙상블-설정]
+(Step 10. Zookeeper 실행)[#step-10-zookeeper-실행]
+(Step 11. Zookeeper 상태 확인)[#step-11-zookeeper-상태-확인]
+(Step 12. Memcached 등록)[#step-12-memcached-등록]
+(Step 13. Memcached 실행)[#step-13-memcached-실행]
+(Step 14. Memcached 모니터링)[#step-14-memcached-모니터링]
+
+Arcus 구현하는 동안 사용한 명령을 중지하고 싶다면 다음을 참고하십시오.
+(Arcus cache cloud 사용 중지)[#arcus-cache-cloud-사용-중지]
+
+
 ### Step 1. Git clone
 
 ```
@@ -141,60 +168,6 @@ root@arcus:/opt/arcus/scripts# vi conf/studio.json
 
 ```
 root@arcus:/opt/arcus/scripts# ./arcus.sh deploy conf/studio.json
-Server Roles
-        {'zookeeper': ['172.17.0.3', '172.17.0.4', '172.17.0.5'], 'memcached': [u'172.17.0.3', u'172.17.0.3'
-, u'172.17.0.4', u'172.17.0.4', u'172.17.0.5', u'172.17.0.5']}
-
-[172.17.0.3] Executing task 'deploy'
-[172.17.0.4] Executing task 'deploy'
-[172.17.0.5] Executing task 'deploy'
-[172.17.0.5] run: mkdir -p /opt
-[172.17.0.3] run: mkdir -p /opt
-[172.17.0.4] run: mkdir -p /opt
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out:
-
-[localhost] local: tar -czf /tmp/tmpeE1gcF/arcus.tar.gz -C /opt arcus
-[172.17.0.4] out:
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out:
-
-[localhost] local: tar -czf /tmp/tmp2FNcZ3/arcus.tar.gz -C /opt arcus
-
-[localhost] local: tar -czf /tmp/tmpCvCnQI/arcus.tar.gz -C /opt arcus
-[172.17.0.5] put: /tmp/tmpCvCnQI/arcus.tar.gz -> /opt/arcus.tar.gz
-[172.17.0.3] put: /tmp/tmpeE1gcF/arcus.tar.gz -> /opt/arcus.tar.gz
-[172.17.0.4] put: /tmp/tmp2FNcZ3/arcus.tar.gz -> /opt/arcus.tar.gz
-[172.17.0.5] run: tar -xzf arcus.tar.gz
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.3] run: tar -xzf arcus.tar.gz
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.4] run: tar -xzf arcus.tar.gz
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.5] out:
-
-[172.17.0.5] run: rm -f arcus.tar.gz
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out:
-
-[localhost] local: rm -rf /tmp/tmpCvCnQI
-[172.17.0.3] out:
-
-[172.17.0.3] run: rm -f arcus.tar.gz
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out:
-
-[localhost] local: rm -rf /tmp/tmpeE1gcF
-[172.17.0.4] out:
-
-[172.17.0.4] run: rm -f arcus.tar.gz
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out:
-
-[localhost] local: rm -rf /tmp/tmp2FNcZ3
-
-Done.
 ```
 
 
@@ -205,176 +178,6 @@ Arcus에서 사용하는 Zookeeper 앙상블을 설정 합니다.
 
 ```
 root@arcus:/opt/arcus/scripts# ./arcus.sh zookeeper init
-Server Roles
-        {'zookeeper': ['172.17.0.3', '172.17.0.4', '172.17.0.5'], 'memcached': []}
-
-====== Task: zk_config
-[172.17.0.3] Executing task 'zk_config_id'
-[172.17.0.3] run: mkdir -p data
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out:
-
-[172.17.0.3] run: echo 1 > data/myid
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out:
-
-[172.17.0.3] put: <file obj> -> /opt/arcus/zookeeper/conf/zoo.cfg
-[172.17.0.4] Executing task 'zk_config_id'
-[172.17.0.4] run: mkdir -p data
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out:
-
-[172.17.0.4] run: echo 2 > data/myid
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out:
-
-[172.17.0.4] put: <file obj> -> /opt/arcus/zookeeper/conf/zoo.cfg
-[172.17.0.5] Executing task 'zk_config_id'
-[172.17.0.5] run: mkdir -p data
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out:
-
-[172.17.0.5] run: echo 3 > data/myid
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out:
-
-[172.17.0.5] put: <file obj> -> /opt/arcus/zookeeper/conf/zoo.cfg
-====== Task: zk_start
-[172.17.0.3] Executing task 'zk_start'
-[172.17.0.3] run: bin/zkServer.sh start
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out: JMX enabled by default
-[172.17.0.3] out: Using config: /opt/arcus/zookeeper/bin/../conf/zoo.cfg
-[172.17.0.3] out: Starting zookeeper ... STARTED
-[172.17.0.3] out:
-
-[172.17.0.4] Executing task 'zk_start'
-[172.17.0.4] run: bin/zkServer.sh start
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out: JMX enabled by default
-[172.17.0.4] out: Using config: /opt/arcus/zookeeper/bin/../conf/zoo.cfg
-[172.17.0.4] out: Starting zookeeper ... STARTED
-[172.17.0.4] out:
-
-[172.17.0.5] Executing task 'zk_start'
-[172.17.0.5] run: bin/zkServer.sh start
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out: JMX enabled by default
-[172.17.0.5] out: Using config: /opt/arcus/zookeeper/bin/../conf/zoo.cfg
-[172.17.0.5] out: Starting zookeeper ... STARTED
-[172.17.0.5] out:
-
-====== Func: zk_wait
-[172.17.0.3] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale"; 
-else echo $GOT; fi
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out: Mode: follower
-[172.17.0.3] out:
-
-[172.17.0.4] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale"; 
-else echo $GOT; fi
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out: Mode: stale
-[172.17.0.4] out:
-
-[172.17.0.5] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale";
- else echo $GOT; fi
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out: Mode: follower
-[172.17.0.5] out:
-
-zookeeper cluster not complete yet; sleeping 3 seconds
-[172.17.0.3] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale";
- else echo $GOT; fi
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out: Mode: follower
-[172.17.0.3] out:
-
-[172.17.0.4] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale"; 
-else echo $GOT; fi
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out: Mode: stale
-[172.17.0.4] out:
-
-[172.17.0.5] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale";
- else echo $GOT; fi
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out: Mode: follower
-[172.17.0.5] out:
-
-zookeeper cluster not complete yet; sleeping 3 seconds
-[172.17.0.3] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale";
- else echo $GOT; fi
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out: Mode: follower
-[172.17.0.3] out:
-
-[172.17.0.4] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale";
- else echo $GOT; fi
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out: Mode: stale
-[172.17.0.4] out:
-
-[172.17.0.5] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale";
- else echo $GOT; fi
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out: Mode: follower
-[172.17.0.5] out:
-
-zookeeper cluster not complete yet; sleeping 3 seconds
-[172.17.0.3] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale";
- else echo $GOT; fi
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out: Mode: follower
-[172.17.0.3] out:
-
-[172.17.0.4] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale";
- else echo $GOT; fi
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out: Mode: leader
-[172.17.0.4] out:
-
-[172.17.0.5] run: GOT=$(echo stat | nc localhost 2181 | grep Mode:); if [ -z "$GOT" ]; then echo "Mode: stale";
- else echo $GOT; fi
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out: Mode: follower
-[172.17.0.5] out:
-
-got a leader, and all nodes are up
-====== Task: zk_create_arcus_structure
-[u'/arcus', u'/arcus/cache_list', u'/arcus/client_list', u'/arcus/cache_server_mapping']
-/arcus/cache_list
-/arcus/client_list
-/arcus/cache_server_mapping
-====== Task: zk_stop
-[172.17.0.3] Executing task 'zk_stop'
-[172.17.0.3] run: bin/zkServer.sh stop
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out: JMX enabled by default
-[172.17.0.3] out: Using config: /opt/arcus/zookeeper/bin/../conf/zoo.cfg
-[172.17.0.3] out: Stopping zookeeper ... STOPPED
-[172.17.0.3] out:
-
-[172.17.0.4] Executing task 'zk_stop'
-[172.17.0.4] run: bin/zkServer.sh stop
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out: JMX enabled by default
-[172.17.0.4] out: Using config: /opt/arcus/zookeeper/bin/../conf/zoo.cfg
-[172.17.0.4] out: Stopping zookeeper ... STOPPED
-[172.17.0.4] out:
-
-[172.17.0.5] Executing task 'zk_stop'
-[172.17.0.5] run: bin/zkServer.sh stop
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out: JMX enabled by default
-[172.17.0.5] out: Using config: /opt/arcus/zookeeper/bin/../conf/zoo.cfg
-[172.17.0.5] out: Stopping zookeeper ... STOPPED
-[172.17.0.5] out:
-
-Done.
-Disconnecting from 172.17.0.4... done.
-Disconnecting from 172.17.0.3... done.
-Disconnecting from 172.17.0.5... done.
 ```
 
 
@@ -383,38 +186,6 @@ Disconnecting from 172.17.0.5... done.
 
 ```
 root@arcus:/opt/arcus/scripts# ./arcus.sh zookeeper start
-Server Roles
-{'zookeeper': ['172.17.0.3', '172.17.0.4', '172.17.0.5'], 'memcached': []}
-
-[172.17.0.3] Executing task 'zk_start'
-[172.17.0.3] run: bin/zkServer.sh start
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out: JMX enabled by default
-[172.17.0.3] out: Using config: /opt/arcus/zookeeper/bin/../conf/zoo.cfg
-[172.17.0.3] out: Starting zookeeper ... STARTED
-[172.17.0.3] out:
-
-[172.17.0.4] Executing task 'zk_start'
-[172.17.0.4] run: bin/zkServer.sh start
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out: JMX enabled by default
-[172.17.0.4] out: Using config: /opt/arcus/zookeeper/bin/../conf/zoo.cfg
-[172.17.0.4] out: Starting zookeeper ... STARTED
-[172.17.0.4] out:
-
-[172.17.0.5] Executing task 'zk_start'
-[172.17.0.5] run: bin/zkServer.sh start
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out: JMX enabled by default
-[172.17.0.5] out: Using config: /opt/arcus/zookeeper/bin/../conf/zoo.cfg
-[172.17.0.5] out: Starting zookeeper ... STARTED
-[172.17.0.5] out:
-
-
-Done.
-Disconnecting from 172.17.0.4... done.
-Disconnecting from 172.17.0.3... done.
-Disconnecting from 172.17.0.5... done.
 ```
 
 
@@ -423,54 +194,6 @@ Disconnecting from 172.17.0.5... done.
 
 ```
 root@arcus:/opt/arcus/scripts# ./arcus.sh zookeeper stat
-Server Roles
-        {'zookeeper': ['172.17.0.3', '172.17.0.4', '172.17.0.5'], 'memcached': []}
-
-[172.17.0.3] Executing task 'zk_stat'
-[172.17.0.3] run: echo stat | nc localhost 2181
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out: Zookeeper version: 3.4.5--1, built on 05/22/2014 07:16 GMT
-[172.17.0.3] out: Clients:
-[172.17.0.3] out:  /0:0:0:0:0:0:0:1:43361[0](queued=0,recved=1,sent=0)
-[172.17.0.3] out:
-[172.17.0.3] out: Latency min/avg/max: 0/0/0
-[172.17.0.3] out: Received: 1
-[172.17.0.3] out: Sent: 0
-[172.17.0.3] out: Connections: 1
-[172.17.0.3] out: Outstanding: 0
-[172.17.0.3] out: Zxid: 0x100000003
-[172.17.0.3] out: Mode: follower
-[172.17.0.3] out: Node count: 8
-[172.17.0.3] out:
-
-[172.17.0.4] Executing task 'zk_stat'
-[172.17.0.4] run: echo stat | nc localhost 2181
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out: This ZooKeeper instance is not currently serving requests
-[172.17.0.4] out:
-
-[172.17.0.5] Executing task 'zk_stat'
-[172.17.0.5] run: echo stat | nc localhost 2181
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out: Zookeeper version: 3.4.5--1, built on 05/22/2014 07:16 GMT
-[172.17.0.5] out: Clients:
-[172.17.0.5] out:  /0:0:0:0:0:0:0:1:43365[0](queued=0,recved=1,sent=0)
-[172.17.0.5] out:
-[172.17.0.5] out: Latency min/avg/max: 0/0/0
-[172.17.0.5] out: Received: 1
-[172.17.0.5] out: Sent: 0
-[172.17.0.5] out: Connections: 1
-[172.17.0.5] out: Outstanding: 0
-[172.17.0.5] out: Zxid: 0x100000003
-[172.17.0.5] out: Mode: follower
-[172.17.0.5] out: Node count: 8
-[172.17.0.5] out:
-
-
-Done.
-Disconnecting from 172.17.0.4... done.
-Disconnecting from 172.17.0.3... done.
-Disconnecting from 172.17.0.5... done.
 ```
 
 
@@ -479,20 +202,6 @@ Memcached 서버를 등록 합니다.
 
 ```
 root@arcus:/opt/arcus/scripts# ./arcus.sh memcached register conf/studio.json
-Server Roles
-        {'zookeeper': ['172.17.0.3', '172.17.0.4', '172.17.0.5'], 'memcached': [u'172.17.0.3', u'172.17.0.3', 
-u'172.17.0.4', u'172.17.0.4', u'172.17.0.5', u'172.17.0.5']}
-
-No handlers could be found for logger "kazoo.client"
-[u'/arcus/cache_list/studio-cloud', u'/arcus/client_list/studio-cloud', u'/arcus/cache_server_mapping/172.17.0.3:11211', 
-u'/arcus/cache_server_mapping/172.17.0.3:11211/studio-cloud', u'/arcus/cache_server_mapping/172.17.0.3:11212',
- u'/arcus/cache_server_mapping/172.17.0.3:11212/studio-cloud', u'/arcus/cache_server_mapping/172.17.0.4:11211',
- u'/arcus/cache_server_mapping/172.17.0.4:11211/studio-cloud', u'/arcus/cache_server_mapping/172.17.0.4:11212', 
-u'/arcus/cache_server_mapping/172.17.0.4:11212/studio-cloud', u'/arcus/cache_server_mapping/172.17.0.5:11211', 
-u'/arcus/cache_server_mapping/172.17.0.5:11211/studio-cloud', u'/arcus/cache_server_mapping/172.17.0.5:11212', 
-u'/arcus/cache_server_mapping/172.17.0.5:11212/studio-cloud']
-
-Done.
 ```
 
 
@@ -501,50 +210,6 @@ Dockerfile에서 설정한 memcached 사용자로 Memcached가 실행이 됩니�
 
 ```
 root@arcus:/opt/arcus/scripts# ./arcus.sh memcached start studio-cloud
-Server Roles
-        {'zookeeper': ['172.17.0.3', '172.17.0.4', '172.17.0.5'], 'memcached': []}
-
-[172.17.0.3] Executing task 'mc_start_server'
-[172.17.0.3] run: /opt/arcus/bin/memcached -u memcached -E /opt/arcus/lib/default_engine.so -X /opt/arcus/lib/syslog_logger.so
- -X /opt/arcus/lib/ascii_scrub.so -d -v -r -R5 -U 0 -D: -b 8192 -m100 -p 11211 -c 1000 -t 6 -z 172.17.0.3:2181,172.17.0.4:2181,
-172.17.0.5:2181
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out:
-[172.17.0.3] Executing task 'mc_start_server'
-[172.17.0.3] run: /opt/arcus/bin/memcached -u memcached -E /opt/arcus/lib/default_engine.so -X /opt/arcus/lib/syslog_logger.so 
--X /opt/arcus/lib/ascii_scrub.so -d -v -r -R5 -U 0 -D: -b 8192 -m100 -p 11212 -c 1000 -t 6 -z 172.17.0.3:2181,172.17.0.4:2181,
-172.17.0.5:2181
-[172.17.0.3] out: stdin: is not a tty
-[172.17.0.3] out:
-[172.17.0.4] Executing task 'mc_start_server'
-[172.17.0.4] run: /opt/arcus/bin/memcached -u memcached -E /opt/arcus/lib/default_engine.so -X /opt/arcus/lib/syslog_logger.so 
--X /opt/arcus/lib/ascii_scrub.so -d -v -r -R5 -U 0 -D: -b 8192 -m100 -p 11211 -c 1000 -t 6 -z 172.17.0.3:2181,172.17.0.4:2181,
-172.17.0.5:2181
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out:
-[172.17.0.4] Executing task 'mc_start_server'
-[172.17.0.4] run: /opt/arcus/bin/memcached -u memcached -E /opt/arcus/lib/default_engine.so -X /opt/arcus/lib/syslog_logger.so 
--X /opt/arcus/lib/ascii_scrub.so -d -v -r -R5 -U 0 -D: -b 8192 -m100 -p 11212 -c 1000 -t 6 -z 172.17.0.3:2181,172.17.0.4:2181,
-172.17.0.5:2181
-[172.17.0.4] out: stdin: is not a tty
-[172.17.0.4] out:
-[172.17.0.5] Executing task 'mc_start_server'
-[172.17.0.5] run: /opt/arcus/bin/memcached -u memcached -E /opt/arcus/lib/default_engine.so -X /opt/arcus/lib/syslog_logger.so 
--X /opt/arcus/lib/ascii_scrub.so -d -v -r -R5 -U 0 -D: -b 8192 -m100 -p 11211 -c 1000 -t 6 -z 172.17.0.3:2181,172.17.0.4:2181,
-172.17.0.5:2181
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out:
-[172.17.0.5] Executing task 'mc_start_server'
-[172.17.0.5] run: /opt/arcus/bin/memcached -u memcached -E /opt/arcus/lib/default_engine.so -X /opt/arcus/lib/syslog_logger.so 
--X /opt/arcus/lib/ascii_scrub.so -d -v -r -R5 -U 0 -D: -b 8192 -m100 -p 11212 -c 1000 -t 6 -z 172.17.0.3:2181,172.17.0.4:2181,
-172.17.0.5:2181
-[172.17.0.5] out: stdin: is not a tty
-[172.17.0.5] out:
-
-Done.
-Disconnecting from 172.17.0.4... done.
-Disconnecting from 172.17.0.3... done.
-Disconnecting from 172.17.0.5... done.
 ```
 
 
@@ -553,34 +218,22 @@ Memcached의 상황을 확인 할수 있습니다.
 
 ```
 root@arcus:/opt/arcus/scripts# ./arcus.sh memcached listall
-Server Roles
-        {'zookeeper': ['172.17.0.3', '172.17.0.4', '172.17.0.5'], 'memcached': []}
 
------------------------------------------------------------------------------------
-serviceCode  status  total  online  offline  created                     modified
------------------------------------------------------------------------------------
-studio-cloud  OK          6       6        0  2014-05-22 07:27:21.121711  None
+OR
 
-Done.
-```
-
-```
 root@arcus:/opt/arcus/scripts# ./arcus.sh memcached list studio-cloud
-Server Roles
-        {'zookeeper': ['172.17.0.3', '172.17.0.4', '172.17.0.5'], 'memcached': []}
+```
 
------------------------------------------------------------------------------------
-serviceCode  status  total  online  offline  created                     modified
------------------------------------------------------------------------------------
-studio-cloud  OK          6       6        0  2014-05-22 07:27:21.121711  None
 
-Online
-        172.17.0.5:11211
-        172.17.0.5:11212
-        172.17.0.4:11211
-        172.17.0.4:11212
-        172.17.0.3:11212
-        172.17.0.3:11211
+### Arcus cache cloud 사용 중지
 
-Done.
+```
+- stop all memcached processes
+./arcus.sh memcached stop test-cloud
+
+- unregister cache cloud from ZooKeeper
+./arcus.sh memcached unregister test-cloud
+
+- stop all ZooKeeper processes
+./arcus.sh zookeeper stop
 ```
