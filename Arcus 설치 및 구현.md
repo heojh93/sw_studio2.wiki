@@ -4,7 +4,7 @@
 이미 설치를 완료한 상태에서 호스트 상에서 컨테이너들이 stop된 경우,
 
   ```
-  docker start arcus-admin arcus-memcached-1 arcus-emecached-2 arcus-memcached-3 mysql nbase
+  docker start arcus-admin arcus-memcached-1 arcus-memcached-2 arcus-memcached-3 mysql nbase
   ```
 
 을 실행한 뒤, [Step 10. Zookeeper 실행](Arcus 설치 및 구현#step-10-zookeeper-실행)부터 진행하면 됩니다.
