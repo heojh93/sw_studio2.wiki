@@ -9,5 +9,9 @@
     * localhost:5000 접속 
 
 4. Ngrinder 테스트
-    * Ngrinder Controller 설치 (Docker)
-    * `docker run --name=ngrinder_controller -d -v ~/.ngrinder:/root/.ngrinder -p 8080:80 -p 16001:16001 -p 12000-12009:12000-12009 ngrinder/controller:3.3`
+    * Ngrinder Controller 설치  
+    `docker run -d -v ~/ngrinder-controller:/opt/ngrinder-controller -p 80:80 -p 16001:16001 -p 12000-12009:12000-12009 --name=ngrinder-controller ngrinder/controller`
+    * Ngrinder Agent 설치(controller ip : 172.17.0.8)  
+    `docker run -v ~/ngrinder-agent:/opt/ngrinder-agent -d ngrinder/agent controller_ip:80`
+
+5. Hubblemon 테스트
