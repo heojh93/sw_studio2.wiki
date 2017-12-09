@@ -15,3 +15,7 @@
     `docker run -v ~/ngrinder-agent:/opt/ngrinder-agent -d ngrinder/agent controller_ip:80`
 
 5. Hubblemon 테스트
+    > nohup python3 ./hubblemon/collect_server/run_server.py &  
+    > nohup python3 ./hubblemon/collect_server/run_listener.py &  
+    > nohup python3 ./hubblemon/collect_client/run_client.py &  
+    > nuhup python3 ./hubblemon/manage.py runserver [IP]:[PORT] &  
