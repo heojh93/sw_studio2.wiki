@@ -13,3 +13,7 @@
 * `sudo apt-get install python python-pip python-mysqldb` 
 * `sudo pip install mysql-connector==2.1.6 Flask kazoo`
 
+**Hubblemon**
+
+* `sudo apt-get install -y python3 python3-pip python-psutil python-rrdtool rrdtool librrd.dev django==1.9.6`
+* `python3 -m pip install rrdtool kazoo psutil`
