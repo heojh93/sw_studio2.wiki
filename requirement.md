@@ -9,7 +9,7 @@
 
 **Nbase**
 
-* `docker run --name nbase -d -p 6000:6000 hyeongseok05/nbase-arc`
+* `docker run --name=nbase -d -p 6000:6000 hyeongseok05/nbase-arc`
 
 **Python Flask를 위해 필요한 라이브러리**
 
