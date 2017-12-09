@@ -7,6 +7,9 @@
 * `docker pull mysql`
 * `docker run -d -p 3306:3306 -e MYSQL_ROOT_PASSWORD=password --name=mysql mysql`
 
+**Nbase**
+
+* `docker run --name nbase -d -p 6000:6000 hyeongseok05/nbase-arc`
 
 **Python Flask를 위해 필요한 라이브러리**
 
