@@ -11,11 +11,8 @@
 4. [Arcus 사용](Arcus 사용)
     * bit 연산 사용
 
-5. [스트레스 테스트](스트레스 테스트)
-    * Ngrinder Controller 설치  
-    `docker run -d -v ~/ngrinder-controller:/opt/ngrinder-controller -p 80:80 -p 16001:16001 -p 12000-12009:12000-12009 --name=ngrinder-controller ngrinder/controller`
-    * Ngrinder Agent 설치(controller ip : 172.17.0.8)  
-    `docker run -v ~/ngrinder-agent:/opt/ngrinder-agent -d ngrinder/agent controller_ip:80`
+5. [스트레스 테스트](스트레스 테스트)  
+    * ngrinder 이용
 
 6. Hubblemon 테스트
     > nohup python3 ./hubblemon/collect_server/run_server.py &  
