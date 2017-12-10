@@ -10,7 +10,6 @@
 
 4. [Arcus 사용](Arcus 사용)
     * bit 연산 사용
-    * 클라우드 캐시로 사용
 
 5. [스트레스 테스트](스트레스 테스트)
     * Ngrinder Controller 설치  
