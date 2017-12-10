@@ -11,8 +11,5 @@
 4. [스트레스 테스트](스트레스 테스트)  
     * ngrinder 이용
 
-5. Hubblemon 테스트
-    > nohup python3 ./hubblemon/collect_server/run_server.py &  
-    > nohup python3 ./hubblemon/collect_server/run_listener.py &  
-    > nohup python3 ./hubblemon/collect_client/run_client.py &  
-    > nohup python3 ./hubblemon/manage.py runserver [IP]:[PORT] &  
+5. [Hubblemon 테스트](Hubblemon 테스트)
+
