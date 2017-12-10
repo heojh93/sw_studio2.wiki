@@ -11,7 +11,7 @@
 
 * `docker run --name=nbase -d -p 6000:6000 hyeongseok05/nbase-arc`
 
-**Python Flask를 위해 필요한 라이브러리**
+**Python Flask 이용한 DB & cache cloud (Arcus) 연결**
 
 * `sudo apt-get install python python-pip python-mysqldb` 
 * `sudo pip install mysql-connector==2.1.6 Flask kazoo`
