@@ -1,5 +1,7 @@
 ## 비록 실패했으나 다음과 같은 시도를 하였다!
 
+> https://github.com/naver/nbase-arc/blob/master/doc/quick-start.md의 과정을 따라가고자 노력했고, 멀티 노드 구성을 위해서 zookeeper가 여러 서버로 구성되어야 할 것이라고 판단했다.  
+
 1. zookeeper 서버 3개를 각각의 docker container에 올린 후, nbase docker container와 연결
     * git pull zookeeper
     * .../zookeeper/conf/zoo.cfg 수정  
