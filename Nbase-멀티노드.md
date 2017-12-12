@@ -1,4 +1,5 @@
 ## 비록 실패했으나 다음과 같은 시도를 하였다!
+
 1. zookeeper 서버 3개를 각각의 docker container에 올린 후, nbase docker container와 연결
     * git pull zookeeper
     * .../zookeeper/conf/zoo.cfg 수정  
