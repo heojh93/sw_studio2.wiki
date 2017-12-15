@@ -1,4 +1,4 @@
-# 비록 실패했으나 다음과 같은 시도를 하였다!
+### 비록 실패했으나 다음과 같은 시도를 하였다!
 
 > https://github.com/naver/nbase-arc/blob/master/doc/quick-start.md 의 과정을 따라가고자 노력했고, 멀티 노드 구성을 위해서 zookeeper가 여러 서버로 구성되어야 할 것이라고 판단했다.  
 
@@ -22,10 +22,11 @@ server.3=localhost:2390:3890   ...  ...  ...  실패
 4. (1,2) 번의 경우에 docker network를 구성하여 다시 실행. ...   ....  ....   실패
 
 ## 주키퍼 연결 완료
+
 다음 명령을 실행하면 주키퍼간 연결을 할 수 있다.
 
 - 주키퍼 실행
-'''
+```
 $ docker run -d -p 2182:2181 --name zookeeper1 mosuka/docker-zookeeper:latest
 $ ZOOKEEPER_1_CONTAINER_IP=$(docker inspect -f '{{ .NetworkSettings.IPAddress }}' zookeeper1)
 
@@ -34,26 +35,26 @@ $ ZOOKEEPER_2_CONTAINER_IP=$(docker inspect -f '{{ .NetworkSettings.IPAddress }}
 
 $ docker run -d -p 2184:2181 --name zookeeper3 -e ZOOKEEPER_SEED_HOST=${ZOOKEEPER_2_CONTAINER_IP} mosuka/docker-zookeeper:latest
 $ ZOOKEEPER_3_CONTAINER_IP=$(docker inspect -f '{{ .NetworkSettings.IPAddress }}' zookeeper3)
-'''
+```
 
 - Host IP 설정
-'''
+```
 $ ZOOKEEPER_HOST_IP=${ZOOKEEPER_HOST_IP:-127.0.0.1}
 $ ZOOKEEPER_1_HOST_PORT=$(docker inspect -f '{{ $port := index .NetworkSettings.Ports "2181/tcp" }}{{ range $port }}{{ .HostPort }}{{ end }}' zookeeper1)
 $ ZOOKEEPER_2_HOST_PORT=$(docker inspect -f '{{ $port := index .NetworkSettings.Ports "2181/tcp" }}{{ range $port }}{{ .HostPort }}{{ end }}' zookeeper2)
 $ ZOOKEEPER_3_HOST_PORT=$(docker inspect -f '{{ $port := index .NetworkSettings.Ports "2181/tcp" }}{{ range $port }}{{ .HostPort }}{{ end }}' zookeeper3)
-'''
+```
 
 - 주키퍼 연결
-'''
+```
 $ docker exec -i -t zookeeper1 ./zookeeper/bin/zkCli.sh -server localhost:2181 get /zookeeper/config
 $ docker exec -i -t zookeeper2 ./zookeeper/bin/zkCli.sh -server localhost:2181 get /zookeeper/config
 $ docker exec -i -t zookeeper3 ./zookeeper/bin/zkCli.sh -server localhost:2181 get /zookeeper/config
-'''
+```
 첫 번째 주키퍼 컨테이너에 들어가서
-'''
+```
 # ./~/zookeeper/bin/zkServer.sh status
-'''
+```
 를 실행하면
 
 ![image](/uploads/f50b69e3c88258dfe55d389ba265c808/image.png)
