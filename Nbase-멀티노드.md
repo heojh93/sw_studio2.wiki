@@ -55,16 +55,24 @@ $ docker exec -i -t zookeeper2 ./zookeeper/bin/zkCli.sh -server localhost:2181 g
 $ docker exec -i -t zookeeper3 ./zookeeper/bin/zkCli.sh -server localhost:2181 get /zookeeper/config
 ```
 
-첫 번째 주키퍼 컨테이너에 들어가서
+주키퍼 컨테이너에 들어가서
 
 ```
-# ./~/zookeeper/bin/zkServer.sh status
+# ./zookeeper/bin/zkServer.sh status
 ```
 
 를 실행하면
 
 ![image](/uploads/f50b69e3c88258dfe55d389ba265c808/image.png)
 
-위의 그림 처럼 "leader"가 뜬다.
+첫 번째 주키퍼 컨테이너는 위의 그림처럼 "leader"가 뜬다.
+
+![image](/uploads/97297edf0a1a4cb42dd233ea23972b1b/image.png)
+
+다른 주키퍼 컨테이너는 위의 그림처럼 "follower"가 뜬다.
+
+따라서 주키퍼 연결이 완료되었다.
+
+
 
 
