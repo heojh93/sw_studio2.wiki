@@ -63,16 +63,15 @@ $ docker exec -i -t zookeeper3 ./zookeeper/bin/zkCli.sh -server localhost:2181 g
 
 를 실행하면
 
-![image](/uploads/f50b69e3c88258dfe55d389ba265c808/image.png)
+![image](https://github.com/heojh93/sw_studio2/blob/master/image_wiki/image.png)
 
 첫 번째 주키퍼 컨테이너는 위의 그림처럼 "leader"가 뜬다.
 
-![image](/uploads/97297edf0a1a4cb42dd233ea23972b1b/image.png)
+![image2](https://github.com/heojh93/sw_studio2/blob/master/image_wiki/image2.png)
 
 다른 주키퍼 컨테이너는 위의 그림처럼 "follower"가 뜬다.
 
 따라서 주키퍼 연결이 완료되었다.
-
 
 
 
