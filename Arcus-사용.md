@@ -9,5 +9,5 @@
 
 **결과** : 다음은 각각 8bit의 flag를 가지고 있는 element중, 오른쪽으로 부터 1,3 번 비트를 모두 가지고 있지 않은 element를 뽑아내는 실행화면이다.
 
-![bit](/uploads/984f91e9e890a36a081252109e6e7ca1/bit.PNG)
-![bit_arcus](/uploads/83f3412976d732802166356b40e99370/bit_arcus.PNG)
+![bit](https://github.com/heojh93/sw_studio2/blob/master/image_wiki/bit.png)
+![bit_arcus](https://github.com/heojh93/sw_studio2/blob/master/image_wiki/bit_arcus.png)
