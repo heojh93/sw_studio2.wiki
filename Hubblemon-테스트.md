@@ -17,10 +17,10 @@
 **4.결과**  
 <br/>
 studio-cloud의 memcache들을 hubblemon이 정확히 인식하고 있음을 볼 수 있다.
-![hubblemon2](https://github.com/heojh93/sw_studio2/blob/master/image_wiki/hubblemon2.PNG)  
+![hubblemon2](https://github.com/heojh93/sw_studio2/blob/master/image_wiki/hubblemon2.png)  
 <br/>  
 psutil로 arcus를 통한 system 자원 사용량을 확인할 수 있었다.
-![hubblemon1](https://github.com/heojh93/sw_studio2/blob/master/image_wiki/hubblemon1.PNG)
+![hubblemon1](https://github.com/heojh93/sw_studio2/blob/master/image_wiki/hubblemon1.png)
 <br/>  
 
 **5. 한계**  
